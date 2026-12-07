@@ -1,0 +1,15 @@
+{
+  "statusLine": {
+    "type": "command",
+    "command": "~/.claude/statusline-guard.sh ~/.claude/statusline.sh",
+    "refreshInterval": 20
+  },
+  "hooks": {
+    "SessionStart":      [{ "hooks": [{ "type": "command", "command": "~/.config/tmux/scripts/claude-state.sh ready" }] }],
+    "UserPromptSubmit":  [{ "hooks": [{ "type": "command", "command": "~/.config/tmux/scripts/claude-state.sh working" }] }],
+    "Notification":      [{ "hooks": [{ "type": "command", "command": "~/.config/tmux/scripts/claude-state.sh attn" }] }],
+    "PermissionRequest": [{ "hooks": [{ "type": "command", "command": "~/.config/tmux/scripts/claude-state.sh attn" }] }],
+    "Stop":              [{ "hooks": [{ "type": "command", "command": "~/.config/tmux/scripts/claude-state.sh ready" }] }],
+    "SessionEnd":        [{ "hooks": [{ "type": "command", "command": "~/.config/tmux/scripts/claude-state.sh clear" }] }]
+  }
+}
